@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://bsfrh82kdkcld"]
+
+[ext_resource type="Script" uid="uid://dkukxfv4nrbtm" path="res://Scripts/demon_01.gd" id="1_3aqg4"]
+[ext_resource type="Texture2D" uid="uid://dvw4lxqefj32w" path="res://Assets/Sprites/testDemon_01.png" id="1_bhium"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3aqg4"]
+height = 110.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_3aqg4"]
+bounce = 0.3
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3aqg4"]
+
+[node name="Demon01" type="Area2D" unique_id=662698110 groups=["demons"]]
+script = ExtResource("1_3aqg4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=504794448]
+texture = ExtResource("1_bhium")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1014843209]
+shape = SubResource("CapsuleShape2D_3aqg4")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=496750443]
+physics_material_override = SubResource("PhysicsMaterial_3aqg4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=72745011]
+position = Vector2(0, -51)
+scale = Vector2(0.585, 0.585)
+shape = SubResource("CircleShape2D_3aqg4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

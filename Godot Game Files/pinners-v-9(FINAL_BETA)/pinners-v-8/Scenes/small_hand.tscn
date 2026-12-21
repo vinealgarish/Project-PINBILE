@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c5wtuwpl0a374"]
+
+[ext_resource type="Script" uid="uid://c2elq7o5qdl2o" path="res://Scripts/small_hand.gd" id="1_lqam8"]
+[ext_resource type="Texture2D" uid="uid://c5gkxd5nsxhyc" path="res://Assets/Sprites/testSmallHand.png" id="1_yklgy"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lqam8"]
+bounce = 1.05
+
+[node name="SmallHand" type="RigidBody2D" unique_id=1469562725]
+physics_material_override = SubResource("PhysicsMaterial_lqam8")
+freeze = true
+freeze_mode = 1
+script = ExtResource("1_lqam8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=537519839]
+position = Vector2(2, -14)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_yklgy")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1530862302]
+position = Vector2(2, -14)
+scale = Vector2(0.5, 0.5)
+polygon = PackedVector2Array(-5, 30, -1, 30, -1, -13, 17, -12, -1, -36, -23, -13, -6, -13)

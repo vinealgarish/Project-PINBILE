@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://d06q8rdpp2q6e"]
+
+[ext_resource type="Script" uid="uid://lm6qhoprnlhs" path="res://Scripts/bumper.gd" id="1_1l0as"]
+[ext_resource type="Texture2D" uid="uid://bpugvbg87ts8v" path="res://Assets/Sprites/testBumper.png" id="1_gmmk5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_1l0as"]
+friction = 0.0
+bounce = 2.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vbesc"]
+radius = 61.13101
+
+[node name="Bumper" type="RigidBody2D" unique_id=2118181899 groups=["bumpers"]]
+physics_material_override = SubResource("PhysicsMaterial_1l0as")
+freeze = true
+script = ExtResource("1_1l0as")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=626009031]
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("1_gmmk5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1025416506]
+scale = Vector2(0.65, 0.65)
+shape = SubResource("CircleShape2D_vbesc")

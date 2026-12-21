@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://cmqq5r3nt6k5j"]
+
+[ext_resource type="Texture2D" uid="uid://brmypqmcoj856" path="res://Assets/Images+Movies/bossArenaTestBG.png" id="1_o6b7k"]
+[ext_resource type="Script" uid="uid://blkcr5oqvwtxp" path="res://Scripts/boss_zone.gd" id="1_xltfj"]
+[ext_resource type="PackedScene" uid="uid://bt3up1rfx76yk" path="res://Scenes/paddle_right.tscn" id="2_p5r11"]
+[ext_resource type="PackedScene" uid="uid://yrc32i55cbih" path="res://Scenes/paddle_left.tscn" id="3_mbid5"]
+[ext_resource type="Script" uid="uid://xf671csx0ga1" path="res://Scripts/lose_condition.gd" id="5_mbid5"]
+[ext_resource type="PackedScene" uid="uid://dn72lsmpn2mwq" path="res://Scenes/ball.tscn" id="5_xltfj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_mbid5"]
+bounce = 0.4
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xltfj"]
+size = Vector2(146, 44.79454)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mbid5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xltfj"]
+
+[node name="BossZone" type="Node" unique_id=1795522400]
+script = ExtResource("1_xltfj")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=590825605]
+offset_left = -269.0
+offset_top = -974.00006
+offset_right = 1351.0
+offset_bottom = 1186.0
+scale = Vector2(0.9549559, 0.9549559)
+texture = ExtResource("1_o6b7k")
+expand_mode = 1
+
+[node name="Paddle_left" parent="." unique_id=1718826348 instance=ExtResource("3_mbid5")]
+position = Vector2(368, 589)
+
+[node name="Paddle_right" parent="." unique_id=1984762934 instance=ExtResource("2_p5r11")]
+position = Vector2(735, 574)
+
+[node name="Paddle_left2" parent="." unique_id=1345421496 instance=ExtResource("3_mbid5")]
+position = Vector2(473, 745)
+
+[node name="Ball" parent="." unique_id=359018272 instance=ExtResource("5_xltfj")]
+position = Vector2(545, 44.000023)
+scale = Vector2(1.0118604, 1.0282592)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1742614102]
+physics_material_override = SubResource("PhysicsMaterial_mbid5")
+
+[node name="Walls" type="CollisionPolygon2D" parent="Walls" unique_id=1408325789]
+position = Vector2(-217, -5)
+scale = Vector2(1.4000001, 1)
+polygon = PackedVector2Array(466.42853, 686, 417.85712, 578, 339.99997, 518, 292.14282, 469, 242.14284, 381, 226, 251, 247, 251, 234, 178, 271, 223, 297.85712, 240, 304.99997, 230, 251, 124, 341.42853, 196, 443.5714, 138, 466, 95, 477, 50, 490, -18, 502, -73, 608, -69, 607, -18, 617, 58, 623, 103, 643, 135, 663, 129, 698, 116, 705, 83, 733, 44, 823, 29, 751.4285, 138, 835.71423, 210, 892, 134, 878, 224, 909, 213, 858.5714, 371, 809.2857, 447, 764.2857, 494, 689.99994, 561, 619.99994, 684, 580, 779, 568.5714, 911, 874, 714, 893.42285, 650.0928, 924.8236, 546.7742, 938.56287, 501.56702, 953.73737, 451.63843, 979, 375, 1039.2813, 170.17056, 1053.4957, 123.4003, 1074.0494, 55.772125, 1096.9647, -19.62622, 1122, -102, 572.0097, -311.28833, 551, -321, 533.1273, -307.2791, 29, -102, 53.928406, -19.726868, 77.696045, 58.715332, 94.6615, 114.7077, 109.75824, 164.53275, 126.15628, 218.6525, 174.2857, 382, 208.0878, 489.0577, 225.52216, 546.5977, 244.2781, 608.4996, 292, 766, 539.2857, 912, 512, 776)
+
+[node name="TopWall" type="CollisionShape2D" parent="Walls" unique_id=575822785]
+position = Vector2(568, -186.67587)
+scale = Vector2(9.119807, 3.4234471)
+shape = SubResource("RectangleShape2D_xltfj")
+
+[node name="loseCondition" type="Area2D" parent="." unique_id=1444655248]
+position = Vector2(547, 749)
+scale = Vector2(5.4606113, 1.6994536)
+script = ExtResource("5_mbid5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="loseCondition" unique_id=255060979]
+position = Vector2(2.3806858, 71.78777)
+shape = SubResource("RectangleShape2D_mbid5")
+
+[node name="Goal" type="Area2D" parent="." unique_id=1650975959]
+position = Vector2(552, -37)
+scale = Vector2(0.385, 0.385)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" unique_id=1693088037]
+scale = Vector2(15.395, 15.395)
+shape = SubResource("CircleShape2D_xltfj")
+debug_color = Color(0.83646584, 0.08093057, 0.3033629, 0.41960785)
+
+[node name="Timer" type="Timer" parent="." unique_id=883940539]
+wait_time = 2.4
+
+[node name="Paddle_right2" parent="." unique_id=987340386 instance=ExtResource("2_p5r11")]
+position = Vector2(634, 749)
+
+[connection signal="body_entered" from="loseCondition" to="loseCondition" method="_on_body_entered"]
+[connection signal="body_entered" from="Goal" to="." method="_on_goal_body_entered"]
+[connection signal="body_exited" from="Goal" to="." method="_on_goal_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

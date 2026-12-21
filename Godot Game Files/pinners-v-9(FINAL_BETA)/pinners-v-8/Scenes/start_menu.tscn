@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dr8ghdif7mysg"]
+
+[ext_resource type="Script" uid="uid://cad4q5qdnrfjv" path="res://Scripts/start_menu.gd" id="1_juhg0"]
+
+[node name="StartMenu" type="Node" unique_id=419019161]
+script = ExtResource("1_juhg0")
+
+[node name="BG" type="ColorRect" parent="." unique_id=398384733]
+offset_right = 1205.0
+offset_bottom = 677.0
+color = Color(0.3240464, 0.7276183, 0.62211657, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1188546149]
+offset_left = 270.0
+offset_top = 136.0
+offset_right = 868.0
+offset_bottom = 382.0
+theme_override_colors/font_color = Color(0.061356083, 0.0607389, 3.008172e-09, 1)
+theme_override_font_sizes/font_size = 180
+text = "PinBile"
+
+[node name="StartButton" type="Button" parent="." unique_id=1197141207]
+offset_left = 497.0
+offset_top = 404.0
+offset_right = 655.0
+offset_bottom = 488.0
+theme_override_font_sizes/font_size = 36
+text = "start"
+
+[node name="QuitButton" type="Button" parent="." unique_id=1545854784]
+offset_left = 499.0
+offset_top = 517.0
+offset_right = 657.0
+offset_bottom = 601.0
+theme_override_font_sizes/font_size = 36
+text = "Quit"
+
+[node name="Copyright" type="Label" parent="." unique_id=1734615084]
+offset_left = 906.0
+offset_top = 620.0
+offset_right = 1135.0
+offset_bottom = 643.0
+text = "©RatGirlofNorthAmerica2026"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

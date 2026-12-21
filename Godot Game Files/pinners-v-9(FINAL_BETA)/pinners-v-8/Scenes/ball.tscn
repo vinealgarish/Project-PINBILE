@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dn72lsmpn2mwq"]
+
+[ext_resource type="Texture2D" uid="uid://bkelgc0xgxv25" path="res://Assets/Sprites/testBall.png" id="1_d60mj"]
+[ext_resource type="Script" uid="uid://d0l2subben1pt" path="res://Scripts/ball.gd" id="1_ij5cq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ij5cq"]
+
+[node name="Ball" type="RigidBody2D" unique_id=359018272 groups=["bumpers", "demons"]]
+continuous_cd = 2
+script = ExtResource("1_ij5cq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=821204986]
+scale = Vector2(0.94, 0.94)
+texture = ExtResource("1_d60mj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1891888298]
+rotation = 0.0050163674
+scale = Vector2(1.43, 1.43)
+shape = SubResource("CircleShape2D_ij5cq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1440007002]
+process_callback = 0
+position_smoothing_enabled = true
+
+[node name="Delay" type="Timer" parent="." unique_id=442816142]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Delay" to="." method="_on_delay_timeout"]

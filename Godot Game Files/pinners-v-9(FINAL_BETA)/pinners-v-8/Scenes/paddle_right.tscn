@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bt3up1rfx76yk"]
+
+[ext_resource type="Script" uid="uid://df7h66m2k067h" path="res://Scripts/paddle_right.gd" id="1_0svi4"]
+[ext_resource type="Texture2D" uid="uid://bl8sk1bvlofek" path="res://Assets/Sprites/Testpaddle.png" id="2_cr6ok"]
+
+[node name="Paddle_right" type="RigidBody2D" unique_id=1984762934]
+freeze = true
+freeze_mode = 1
+script = ExtResource("1_0svi4")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=937406213]
+position = Vector2(-18, 19)
+rotation = 2.4207716
+scale = Vector2(0.085, 0.085)
+texture = ExtResource("2_cr6ok")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=805500926]
+position = Vector2(-10.000001, 14.999999)
+rotation = 2.4469516
+scale = Vector2(0.43377504, 0.43377507)
+polygon = PackedVector2Array(-33.08397, -40, -69.08397, -33, -88.08397, 13, -63.08397, 51, 75.91603, 108, 100.91603, 105, 108.91603, 78)

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://ddpo6s65tsamh"]
+
+[ext_resource type="Script" uid="uid://cn22yuagqbtfg" path="res://Scripts/large_hand.gd" id="1_0jn0c"]
+[ext_resource type="Texture2D" uid="uid://cgt3mxpmdxsc7" path="res://Assets/Sprites/testBigHand.png" id="2_lt287"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_lqam8"]
+bounce = 1.05
+
+[node name="LargeHand" type="RigidBody2D" unique_id=1469562725]
+physics_material_override = SubResource("PhysicsMaterial_lqam8")
+freeze = true
+freeze_mode = 1
+script = ExtResource("1_0jn0c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=537519839]
+position = Vector2(1, -26)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_lt287")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1530862302]
+position = Vector2(2, -38)
+scale = Vector2(0.5, 0.5)
+polygon = PackedVector2Array(-6, 76, -2, 76, -1, -13, 17, -12, -1, -36, -23, -13, -6, -13)
